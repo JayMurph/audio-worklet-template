@@ -1,0 +1,12 @@
+{
+  // Audio thread: AudioWorkletGlobalScope globals, no DOM (no window/document).
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worklet.tsbuildinfo",
+    "lib": ["ES2023"],
+    "types": ["audioworklet"]
+  },
+  // Everything except the page entry point. New DSP files are picked up automatically.
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/ui/**"]
+}

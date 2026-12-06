@@ -1,0 +1,10 @@
+{
+  // Solution-style root: main-thread code gets DOM globals and worklet code gets
+  // AudioWorkletGlobalScope. Shared pure modules (params.ts) are checked in both.
+  // Note: `tsc -p .` checks nothing here; use `tsc -b`.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.worklet.json" }
+  ]
+}

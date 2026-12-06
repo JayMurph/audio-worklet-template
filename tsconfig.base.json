@@ -1,0 +1,23 @@
+{
+  // Options shared by both sub-projects. Each sub-project adds its own
+  // "lib"/"types" (the global scope it runs in) and its file list.
+  "compilerOptions": {
+    "composite": true,
+    "target": "es2023",
+    "module": "esnext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>audio-worklet-test</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Yo</h1>
+      <div>
+        <button id="play-button">Activate</button>
+      </div>
+      <div class="horizontal-container">
+        <div class="vertical-container">
+          <label>Main Volume</label>
+          <input id="gain-slider" type="range"/>
+          <label>
+            Retrigger
+            <input id="retrigger-checkbox" type="checkbox"/>
+          </label>
+          <label>Glide Mode</label>
+          <select id="glide-mode"></select>
+          <label>Glide Duration</label>
+          <input id="glide-duration" type="range" />
+          <label>Sub Gain</label>
+          <input id="sub-gain-slider" type="range"/>
+          <label>Sub Wave Form</label>
+          <select id="sub-waveform-select"></select>
+          <label>Sub Division</label>
+          <input id="sub-division" type="range"/>
+        </div>
+        <div class="vertical-container" >
+          <label class="header-label">Osc A</label>
+          <label>Gain</label>
+          <input id="osc-1-gain-slider" type="range"/>
+          <label>Wave Form</label>
+          <select id="osc-1-waveform-select"></select>
+          <label>
+            Retrigger
+            <input id="osc-1-retrigger" type="checkbox"/>
+          </label>
+          <label>Octave</label>
+          <input id="osc-1-octave" type="range" />
+          <label class="sub-header-label">Warp <span class="mod-badge" data-mod-dest="Osc1Warp" hidden></span></label>
+          <label>Knee</label>
+          <input id="osc-1-warp-amount" type="range"/>
+          <label>Type</label>
+          <select id="osc-1-warp-select"></select>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Osc B</label>
+          <label>Gain</label>
+          <input id="osc-2-gain-slider" type="range"/>
+          <label>Wave Form</label>
+          <select id="osc-2-waveform-select"></select>
+          <label>
+            Hard Sync
+            <input id="osc-2-hard-sync-checkbox" type="checkbox"/>
+          </label>
+          <label>
+            Retrigger
+            <input id="osc-2-retrigger" type="checkbox"/>
+          </label>
+          <label>Octave</label>
+          <input id="osc-2-octave" type="range" />
+          <label>Coarse Tuning</label>
+          <input id="osc-2-coarse-tuning" type="range" />
+          <label>Fine Tuning</label>
+          <input id="osc-2-fine-tuning" type="range" />
+          <label class="sub-header-label">Warp <span class="mod-badge" data-mod-dest="Osc2Warp" hidden></span></label>
+          <label>Knee</label>
+          <input id="osc-2-warp-amount" type="range"/>
+          <label>Type</label>
+          <select id="osc-2-warp-select"></select>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">LFO 1</label>
+          <label>Rate</label>
+          <input id="lfo-rate" type="range"/>
+          <label>Depth</label>
+          <input id="lfo-depth" type="range"/>
+          <label>Shape</label>
+          <select id="lfo-shape-select"></select>
+          <label>Start Phase</label>
+          <input id="lfo-start-phase" type="range"/>
+          <label>Delay</label>
+          <input id="lfo-delay" type="range"/>
+          <label>Fade In</label>
+          <input id="lfo-fade-in" type="range"/>
+          <label>
+            Retrigger
+            <input id="lfo-retrigger" type="checkbox"/>
+          </label>
+          <label>
+            One-Shot
+            <input id="lfo-one-shot" type="checkbox"/>
+          </label>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">LFO 2</label>
+          <label>Rate</label>
+          <input id="lfo-2-rate" type="range"/>
+          <label>Depth</label>
+          <input id="lfo-2-depth" type="range"/>
+          <label>Shape</label>
+          <select id="lfo-2-shape-select"></select>
+          <label>Start Phase</label>
+          <input id="lfo-2-start-phase" type="range"/>
+          <label>Delay</label>
+          <input id="lfo-2-delay" type="range"/>
+          <label>Fade In</label>
+          <input id="lfo-2-fade-in" type="range"/>
+          <label>
+            Retrigger
+            <input id="lfo-2-retrigger" type="checkbox"/>
+          </label>
+          <label>
+            One-Shot
+            <input id="lfo-2-one-shot" type="checkbox"/>
+          </label>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Noise</label>
+          <label>Gain</label>
+          <input id="noise-gain" type="range"/>
+          <label>Type</label>
+          <select id="noise-type-select"></select>
+        </div>
+      </div>
+      <div class="horizontal-container">
+        <div class="vertical-container">
+          <label class="header-label">
+            Fold 
+            <input id="fold-checkbox" type="checkbox"/>
+            <span class="mod-badge" data-mod-dest="FoldDrive" hidden></span>
+          </label>
+          <label>Drive</label>
+          <input id="fold-drive" type="range"/>
+          <label>Sine Bias</label>
+          <input id="fold-bias" type="range"/>
+          <select id="fold-select"></select>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">
+            Filter 
+            <input id="filter-checkbox" type="checkbox"/>
+            <span class="mod-badge" data-mod-dest="FilterCutoff" hidden></span>
+          </label>
+          <label>Freq</label>
+          <input id="filter-freq" type="range"/>
+          <label>Q</label>
+          <input id="filter-q" type="range"/>
+          <label>Drive</label>
+          <input id="filter-drive" type="range"/>
+          <select id="filter-select"></select>
+          <label class="sub-header-label">
+            Key Track
+            <input id="filter-key-track-checkbox" type="checkbox"/>
+          </label>
+          <label>Amount</label>
+          <input id="filter-key-track-amount" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">ADSR</label>
+          <label>Attack Time</label>
+          <input id="amp-attack" type="range"/>
+          <label>Decay Time</label>
+          <input id="amp-decay" type="range"/>
+          <label>Sustain Level</label>
+          <input id="amp-sustain" type="range"/>
+          <label>Release Time</label>
+          <input id="amp-release" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">
+            Chorus
+            <input id="chorus-checkbox" type="checkbox"/>
+          </label>
+          <label>Rate</label>
+          <input id="chorus-rate" type="range"/>
+          <label>Shape</label>
+          <select id="chorus-shape-select"></select>
+          <label>Width</label>
+          <input id="chorus-width" type="range"/>
+          <label>Mix</label>
+          <input id="chorus-mix" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">
+            Dynamic Bias
+            <input id="dynamic-bias-checkbox" type="checkbox"/>
+          </label>
+          <label>Gain</label>
+          <input id="dynamic-bias-gain" type="range"/>
+          <label>K</label>
+          <input id="dynamic-bias-k" type="range"/>
+          <label>Mix</label>
+          <input id="dynamic-bias-mix" type="range"/>
+        </div>
+      </div>
+      <div class="horizontal-container">
+        <div class="vertical-container">
+          <label class="header-label">
+            Amp Sim
+            <input id="amp-sim-checkbox" type="checkbox"/>
+          </label>
+          <label>Input Trim</label>
+          <input id="amp-sim-input-trim" type="range"/>
+          <label>Output</label>
+          <input id="amp-sim-output" type="range"/>
+          <label>Stage 1 Gain</label>
+          <input id="amp-sim-stage1-gain" type="range"/>
+          <label>Stage 1 K</label>
+          <input id="amp-sim-stage1-k" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Amp Tone</label>
+          <label>HPF Cutoff</label>
+          <input id="amp-sim-hpf-cutoff" type="range"/>
+          <label>Mid Peak Freq</label>
+          <input id="amp-sim-mid-peak-freq" type="range"/>
+          <label>Mid Peak Gain</label>
+          <input id="amp-sim-mid-peak-gain" type="range"/>
+          <label>LPF Cutoff</label>
+          <input id="amp-sim-lpf-cutoff" type="range"/>
+          <label>Low Peak Freq</label>
+          <input id="amp-sim-low-peak-freq" type="range"/>
+          <label>Low Peak Gain</label>
+          <input id="amp-sim-low-peak-gain" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Amp Stages</label>
+          <label>Miller 1 Freq</label>
+          <input id="amp-sim-miller1-freq" type="range"/>
+          <label>Tighten Freq</label>
+          <input id="amp-sim-tighten-freq" type="range"/>
+          <label>Miller 2 Freq</label>
+          <input id="amp-sim-miller2-freq" type="range"/>
+          <label>Sag Freq</label>
+          <input id="amp-sim-sag-freq" type="range"/>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Amp Feedback</label>
+          <label>Carve Amount</label>
+          <input id="amp-sim-carve-amount" type="range"/>
+          <label>Carve Freq</label>
+          <input id="amp-sim-carve-freq" type="range"/>
+          <label>Carve Q</label>
+          <input id="amp-sim-carve-q" type="range"/>
+          <label>Aggro Amount</label>
+          <input id="amp-sim-aggro-amount" type="range"/>
+          <label>Aggro Freq</label>
+          <input id="amp-sim-aggro-freq" type="range"/>
+          <label>Aggro Q</label>
+          <input id="amp-sim-aggro-q" type="range"/>
+        </div>
+      </div>
+      <div class="horizontal-container">
+        <div class="vertical-container">
+          <label class="header-label">
+            Compressor
+            <input id="compressor-checkbox" type="checkbox"/>
+          </label>
+          <label>Ratio</label>
+          <input id="compressor-ratio" type="range"/>
+          <label>Threshold DB</label>
+          <input id="compressor-threshold-db" type="range"/>
+          <label>Knee</label>
+          <input id="compressor-knee-db" type="range"/>
+          <label>Attack Ms</label>
+          <input id="compressor-attack-ms" type="range"/>
+          <label>Release Ms</label>
+          <input id="compressor-release-ms" type="range"/>
+          <label>
+            Auto Makeup
+            <input id="compressor-auto-makeup" type="checkbox"/>
+          </label>
+        </div>
+        <div class="vertical-container">
+          <label class="header-label">Free ADSR</label>
+          <label>Attack Time</label>
+          <input id="free-adsr-attack" type="range"/>
+          <label>Decay Time</label>
+          <input id="free-adsr-decay" type="range"/>
+          <label>Sustain Level</label>
+          <input id="free-adsr-sustain" type="range"/>
+          <label>Release Time</label>
+          <input id="free-adsr-release" type="range"/>
+        </div>
+        <div class="vertical-container mod-matrix-container">
+          <label class="header-label">Mod Matrix</label>
+          <div class="mod-row mod-row-header">
+            <label>Source</label><span></span><label>Destination</label><label>Amount</label>
+          </div>
+          <div id="mod-matrix"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
