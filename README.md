@@ -2,7 +2,11 @@
 
 ## Description
 
-Not sure. A lot of pre-built DSP stuff hooked up in an audio worklet synth.
+Template for a Web Audio Worklet with a bunch of built-in stuff.
+
+## Running It
+
+`npm run dev`
 
 ## Unit Conventions
 
