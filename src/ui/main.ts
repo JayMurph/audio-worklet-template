@@ -1,5 +1,7 @@
 import './style.css'
-import processorUrl from '../dsp/SynthProcessor.ts?url';
+// `?worker&url` builds the processor as its own bundle (compiled, imports inlined) and returns
+// its URL for audioWorklet.addModule(). Plain `?url` would copy the raw .ts file into the build.
+import processorUrl from '../dsp/SynthProcessor.ts?worker&url';
 import { PARAMS, ALL_PARAM_SPECS, MOD_SLOTS, fromNormalized, toNormalized, type ParamSpec } from '../shared/params';
 import { ModSource, ModDest } from '../shared/enums';
 import type { SynthMessage } from '../shared/messages';
