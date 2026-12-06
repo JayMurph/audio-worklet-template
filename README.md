@@ -25,6 +25,21 @@ Template for a Web Audio Worklet with a bunch of built-in stuff.
 
 **DSP library** (`dsp/`): standalone classes for the above, plus biquads (LP/HP/BP/peak/shelf), one-pole and 8th-order Butterworth filters, a delay line and an envelope follower.
 
+## Adding a Parameter
+
+1. **Spec**: add an entry to `PARAMS` in `shared/params.ts`. The worklet's `parameterDescriptors` and the UI both read `ALL_PARAM_SPECS`, so this alone creates the AudioParam.
+2. **Control**: add an element to `index.html` whose `id` matches the spec's `elementId` (`range` → slider, `<select>` → dropdown, `checkbox` → 0/1). It is configured and bound automatically.
+3. **Read it** in `process()` via `this.params`: `.k(spec)` once per block, `.a(spec, frame)` per sample, or `.bool` / `.int` / `.index`.
+4. *Dropdowns*: add the values to `shared/enums.ts` (dense, from 0), then a `Record<Enum, string>` of labels and `options` in `params.ts`.
+5. *Modulatable* (optional): add a `ModDest` entry and its label, then apply `modDestSums[ModDest.X]` in the processor.
+
+Gotchas:
+
+- `step` is in normalized slider units (0..1), not param units; e.g. `1/24` gives whole semitones over -12..+12.
+- `rate` also sets UI smoothing: a-rate params glide (`setTargetAtTime`), k-rate params jump.
+- `gain` is bound by hand in `main.ts` (play/pause drives it); everything else is generic.
+- A mismatched `elementId` is not a compile error: it throws when you press Activate.
+
 ## Running It
 
 `npm run dev`
